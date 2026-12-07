@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Grande Bibliothèque de Château-Suif</title>
+<meta name="description" content="Les rayons de la Grande Bibliothèque de Château-Suif : cherchez un ouvrage, ouvrez sa fiche, notez vos lectures.">
+<link rel="preload" href="fonts/im-fell-english-sc-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/im-fell-english-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="lumiere" id="lumiere" aria-hidden="true"></div>
+<canvas class="poussiere" id="poussiere" aria-hidden="true"></canvas>
+
+<header class="fronton">
+  <h1 class="enseigne">La Grande Bibliothèque<span class="enseigne-lieu">de Château-Suif</span></h1>
+  <p class="consigne">Parcourez les rayons. Un dos de livre s'ouvre sur sa fiche.</p>
+  <form class="recherche" role="search" onsubmit="return false">
+    <label class="invisible" for="champ">Chercher dans la bibliothèque</label>
+    <input id="champ" type="search" autocomplete="off" spellcheck="false" placeholder="Chercher un titre, un sujet, un mot…">
+    <button type="button" class="effacer" id="effacer" hidden>Effacer</button>
+  </form>
+  <p class="compteur" id="compteur" aria-live="polite"></p>
+  <ul class="legende" aria-label="Signes sur les dos des livres">
+    <li><span class="ex ex-lu" aria-hidden="true"></span>Signet rouge : livre lu</li>
+    <li><span class="ex ex-catalogage" aria-hidden="true"></span>Emballé : en cours de catalogage</li>
+    <li><span class="ex ex-suspendu" aria-hidden="true"></span>Cachet de cire : consultation suspendue</li>
+  </ul>
+</header>
+
+<main class="meuble"><div class="rayons" id="rayons"></div></main>
+
+<dialog class="fiche" id="fiche" aria-labelledby="fiche-titre">
+  <h2 class="fiche-titre" id="fiche-titre"></h2>
+  <p class="fiche-contenu" id="fiche-contenu"></p>
+  <p class="fiche-duree" id="fiche-duree"></p>
+  <section class="fiche-bonus" id="fiche-bonus" hidden>
+    <h3>Ce que la lecture vous a apporté</h3>
+    <p id="fiche-bonus-texte"></p>
+  </section>
+  <div class="fiche-actions">
+    <button type="button" class="bouton-lu" id="bouton-lu">J'ai lu ce livre</button>
+    <button type="button" class="bouton-discret" id="bouton-annuler" hidden>Je ne l'ai pas lu</button>
+    <button type="button" class="bouton-discret" id="bouton-fermer">Fermer</button>
+  </div>
+</dialog>
+
+<script src="livres.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
